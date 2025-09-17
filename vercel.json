@@ -1,0 +1,36 @@
+{
+  "rootDirectory": "text-to-xiaohongshu",
+  "buildCommand": "cd text-to-xiaohongshu && npm run build",
+  "outputDirectory": "text-to-xiaohongshu/dist",
+  "installCommand": "cd text-to-xiaohongshu && npm install",
+  "framework": "vite",
+  "functions": {
+    "text-to-xiaohongshu/api/doubao-chat.js": {
+      "maxDuration": 30
+    },
+    "text-to-xiaohongshu/api/doubao-images.js": {
+      "maxDuration": 60
+    },
+    "text-to-xiaohongshu/api/doubao-tos-proxy.js": {
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/chat",
+      "destination": "/api/doubao-chat"
+    },
+    {
+      "source": "/api/images",
+      "destination": "/api/doubao-images"
+    },
+    {
+      "source": "/api/tos-proxy",
+      "destination": "/api/doubao-tos-proxy"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
