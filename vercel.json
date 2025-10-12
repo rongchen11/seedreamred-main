@@ -1,12 +1,12 @@
 {
   "functions": {
-    "text-to-xiaohongshu/api/doubao-chat.js": {
+    "api/doubao-chat.js": {
       "maxDuration": 30
     },
-    "text-to-xiaohongshu/api/doubao-images.js": {
+    "api/doubao-images.js": {
       "maxDuration": 60
     },
-    "text-to-xiaohongshu/api/doubao-tos-proxy.js": {
+    "api/doubao-tos-proxy.js": {
       "maxDuration": 30
     }
   },
