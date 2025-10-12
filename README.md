@@ -1,1 +1,1 @@
-Hello Vercel!
+Triggering deployment again after settings update
