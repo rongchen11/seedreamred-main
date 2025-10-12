@@ -1,8 +1,8 @@
 {
   "functions": {
-    "doubao-chat.js": { "maxDuration": 30 },
-    "doubao-images.js": { "maxDuration": 60 },
-    "doubao-tos-proxy.js": { "maxDuration": 30 }
+    "api/doubao-chat.js": { "maxDuration": 30 },
+    "api/doubao-images.js": { "maxDuration": 60 },
+    "api/doubao-tos-proxy.js": { "maxDuration": 30 }
   },
   "rewrites": [
     { "source": "/api/chat", "destination": "/api/doubao-chat" },
