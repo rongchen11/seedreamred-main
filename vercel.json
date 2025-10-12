@@ -11,21 +11,9 @@
     }
   },
   "rewrites": [
-    {
-      "source": "/api/chat",
-      "destination": "/api/doubao-chat"
-    },
-    {
-      "source": "/api/images",
-      "destination": "/api/doubao-images"
-    },
-    {
-      "source": "/api/tos-proxy",
-      "destination": "/api/doubao-tos-proxy"
-    },
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
+    { "source": "/api/chat", "destination": "/api/doubao-chat" },
+    { "source": "/api/images", "destination": "/api/doubao-images" },
+    { "source": "/api/tos-proxy", "destination": "/api/doubao-tos-proxy" },
+    { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
