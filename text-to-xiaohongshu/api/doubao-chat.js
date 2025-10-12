@@ -1,0 +1,56 @@
+export default async function handler(req, res) {
+  // 启用 CORS
+  res.setHeader('Access-Control-Allow-Credentials', 'true');
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET,OPTIONS,PATCH,DELETE,POST,PUT');
+  res.setHeader(
+    'Access-Control-Allow-Headers',
+    'X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version, X-API-Key'
+  );
+  
+  // 处理 OPTIONS 请求
+  if (req.method === 'OPTIONS') {
+    res.status(200).end();
+    return;
+  }
+  
+  // 只处理 POST 请求
+  if (req.method !== 'POST') {
+    res.status(405).json({ error: 'Method not allowed' });
+    return;
+  }
+  
+  try {
+    // 从环境变量获取 API 密钥，如果没有则使用默认值（开发用）
+    const apiKey = process.env.DOUBAO_API_KEY || 'f9772eba-6dd6-4154-adbf-b1e234a1b0ee';
+    
+    // 构建请求到豆包 API
+    const response = await fetch('https://ark.cn-beijing.volces.com/api/v3/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${apiKey}`
+      },
+      body: JSON.stringify(req.body)
+    });
+    
+    // 获取响应数据
+    const data = await response.json();
+    
+    // 检查响应状态
+    if (!response.ok) {
+      console.error('Doubao API error:', data);
+      res.status(response.status).json(data);
+      return;
+    }
+    
+    // 返回成功响应
+    res.status(200).json(data);
+  } catch (error) {
+    console.error('Chat proxy error:', error);
+    res.status(500).json({ 
+      error: 'Internal server error',
+      message: error.message 
+    });
+  }
+}
